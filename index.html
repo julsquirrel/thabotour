@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Табо: тот самый гид во фраке — Thabo Tours по ЮАР</title>
+  <meta name="description" content="Я Табо - турлидер, для которого Южная Африка не работа, а родной дом. Авторские маршруты по ЮАР без спешки, дикое побережье и Большая пятерка.">
+
+  <!-- Open Graph для корректного шаринга в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Табо: тот самый гид во фраке — Thabo Tours">
+  <meta property="og:description" content="Авторские маршруты по Южной Африке от локального турлидера: без спешки, в обход заезженных локаций, побережье и Большая пятерка.">
+  <meta property="og:image" content="https://i.yapx.ru/egHL7.jpg">
+
+  <!-- Приоритетная предзагрузка главного изображения (LCP) -->
+  <link rel="preload" as="image" href="https://i.yapx.ru/egHL7.jpg" fetchpriority="high">
+
+  <!-- Подключение шрифта Manrope с поддержкой кириллицы и font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Базовая SEO-разметка Schema.org -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Табо",
+      "jobTitle": "Турлидер по ЮАР",
+      "brand": {
+        "@type": "Brand",
+        "name": "Thabo Tours"
+      },
+      "description": "Локальный турлидер по Южной Африке: авторские маршруты без спешки, дикое побережье и сафари с Большой пятеркой.",
+      "image": "https://i.yapx.ru/egHL7.jpg"
+    }
+  </script>
+
+  <!-- =========================================================================
+       STYLES.CSS — Дизайн-токены, сетка, компоненты и адаптивность (320px–1920px+)
+       ========================================================================= -->
+  <style>
+    /* -------------------------------------------------------------------------
+       1. Дизайн-токены и базовый сброс
+       ------------------------------------------------------------------------- */
+    :root {
+      --bg-surface: #F7F8F3;
+      --bg-section-alt: #F2F4EC;
+      --bg-card: #FFFFFF;
+      --bg-nav-dark: #3D4F25;
+      --text-primary: #181A17;
+      --text-secondary: #4E544C;
+      --accent-olive: #5F7A38;
+      --accent-olive-hover: #4C632B;
+      --border-subtle: rgba(24, 26, 23, 0.08);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 10px 28px rgba(24, 26, 23, 0.06);
+      --shadow-photo: 0 20px 50px rgba(24, 26, 23, 0.14);
+      --shadow-nav: 0 12px 30px rgba(24, 26, 23, 0.18);
+      --header-height: 76px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-base: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      --hero-img-position: center center;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-surface);
+    }
+
+    body {
+      font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-olive);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-nav-dark);
+      color: #F7F8F3;
+      font-weight: 700;
+      transition: top var(--transition-fast);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 40px);
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--header-height) + 8px);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* -------------------------------------------------------------------------
+       2. Шапка (Header) и темная капсула меню
+       ------------------------------------------------------------------------- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      transition:
+        background-color var(--transition-base),
+        box-shadow var(--transition-base),
+        backdrop-filter var(--transition-base);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(247, 248, 243, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(24, 26, 23, 0.05);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background-color: var(--text-primary);
+      color: #F7F8F3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-nav-dark);
+      box-shadow: var(--shadow-nav);
+    }
+
+    .header-nav__link {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #F7F8F3;
+      white-space: nowrap;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+    }
+
+    .header-nav__link:hover {
+      background-color: rgba(247, 248, 243, 0.14);
+    }
+
+    .header-nav__link.is-active {
+      background-color: #F7F8F3;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* -------------------------------------------------------------------------
+       3. Мобильное меню (Бургер + Drawer)
+       ------------------------------------------------------------------------- */
+    .burger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--bg-nav-dark);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .burger-btn__line {
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: #F7F8F3;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background-color: rgba(24, 26, 23, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .mobile-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 160;
+      width: min(320px, 86vw);
+      padding: 20px 24px 32px;
+      background-color: var(--bg-surface);
+      box-shadow: -12px 0 36px rgba(24, 26, 23, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      transform: translateX(100%);
+      transition: transform var(--transition-base);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer__close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(24, 26, 23, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-drawer__link {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .mobile-drawer__link.is-active {
+      background-color: var(--bg-nav-dark);
+      color: #F7F8F3;
+    }
+
+    /* -------------------------------------------------------------------------
+       4. Экран 1: Hero-секция (#hero)
+       ------------------------------------------------------------------------- */
+    .hero {
+      padding-top: calc(var(--header-height) + clamp(18px, 3vw, 32px));
+      padding-bottom: clamp(32px, 4.5vw, 52px);
+      background-color: var(--bg-surface);
+    }
+
+    .hero__main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      color: var(--bg-nav-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(24, 26, 23, 0.04);
+    }
+
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 525px;
+    }
+
+    .hero__title {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .hero__title-accent {
+      color: var(--accent-olive);
+    }
+
+    .hero__description {
+      font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+      line-height: 1.62;
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 525px;
+      text-align: left;
+      text-wrap: pretty;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-olive);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(95, 122, 56, 0.26);
+      transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-olive-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(95, 122, 56, 0.32);
+    }
+
+    .btn-primary__arrow {
+      transition: transform var(--transition-fast);
+    }
+
+    .btn-primary:hover .btn-primary__arrow {
+      transform: translateX(4px);
+    }
+
+    /* 3 крупные карточки-факты во всю ширину левой колонки */
+    .hero__facts {
+      width: 100%;
+      margin-top: 10px;
+      border-top: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .fact-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .fact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(24, 26, 23, 0.08);
+    }
+
+    .fact-card__value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .fact-card__label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    /* Правая колонка: полноразмерное фото без белой рамки */
+    .hero__media {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(110deg, #E8ECE2 8%, #F2F4EC 18%, #E8ECE2 33%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+      box-shadow: var(--shadow-photo);
+    }
+
+    .hero__media.is-loaded {
+      animation: none;
+      background: transparent;
+    }
+
+    .hero__media.is-error {
+      animation: none;
+      width: 100%;
+      min-width: min(340px, 100%);
+      min-height: 320px;
+      background: linear-gradient(135deg, #DCE3D3 0%, #B8C7A6 100%);
+    }
+
+    .hero__photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      object-position: var(--hero-img-position);
+      opacity: 0;
+      transition: opacity 320ms var(--ease-out);
+    }
+
+    .hero__media.is-loaded .hero__photo {
+      opacity: 1;
+    }
+
+    .hero__media.is-error .hero__photo {
+      display: none;
+    }
+
+    /* -------------------------------------------------------------------------
+       5. Экран 2: Интерактивная карусель маршрутов (#screen-2)
+       ------------------------------------------------------------------------- */
+    .routes-section {
+      padding-top: clamp(32px, 4vw, 48px);
+      padding-bottom: clamp(24px, 3vw, 36px);
+      background-color: var(--bg-section-alt);
+    }
+
+    .routes-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      margin-bottom: clamp(20px, 2.5vw, 28px);
+    }
+
+    .routes-header__text {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .routes-section__title {
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .routes-section__title-accent {
+      color: var(--accent-olive);
+    }
+
+    .routes-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(24, 26, 23, 0.06);
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--bg-nav-dark);
+      border-color: var(--bg-nav-dark);
+      color: #F7F8F3;
+      transform: translateY(-1px);
+    }
+
+    .routes-counter {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .routes-counter__current {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 520ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .route-card {
+      flex: 0 0 100%;
+      width: 100%;
+      background-color: var(--bg-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .route-card__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(110deg, #E8ECE2 8%, #F2F4EC 18%, #E8ECE2 33%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+
+    .route-card__media.is-loaded {
+      animation: none;
+      background: transparent;
+    }
+
+    .route-card__media.is-error {
+      animation: none;
+      background: linear-gradient(135deg, #DCE3D3 0%, #B8C7A6 100%);
+    }
+
+    .route-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 320ms var(--ease-out);
+    }
+
+    .route-card__media.is-loaded .route-card__img {
+      opacity: 1;
+    }
+
+    .route-card__media.is-error .route-card__img {
+      display: none;
+    }
+
+    .route-card__body {
+      padding: clamp(22px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .route-card__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-section-alt);
+      color: var(--bg-nav-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .route-card__title {
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .route-card__desc {
+      font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+      line-height: 1.62;
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 46ch;
+      text-wrap: pretty;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .route-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-nav-dark);
+      color: #F7F8F3;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(61, 79, 37, 0.22);
+      transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .route-card__cta:hover {
+      background-color: var(--accent-olive);
+      transform: translateY(-2px);
+    }
+
+    .route-card__cta-arrow {
+      transition: transform var(--transition-fast);
+    }
+
+    .route-card__cta:hover .route-card__cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(61, 79, 37, 0.22);
+      transition:
+        width var(--transition-base),
+        background-color var(--transition-fast);
+    }
+
+    .carousel-dot:hover {
+      background-color: rgba(61, 79, 37, 0.45);
+    }
+
+    .carousel-dot.is-active {
+      width: 28px;
+      background-color: var(--bg-nav-dark);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. Экран 3: Финальный экран «Поехали в ЮАР» (#screen-3)
+       ------------------------------------------------------------------------- */
+    .final-section {
+      padding-top: clamp(14px, 2vw, 24px);
+      padding-bottom: clamp(24px, 3vw, 36px);
+      background-color: var(--bg-surface);
+    }
+
+    .final-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(12px, 1.5vw, 16px);
+    }
+
+    .final-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .final-section__title {
+      font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      max-width: 780px;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .final-section__title-accent {
+      color: var(--accent-olive);
+    }
+
+    .final-section__desc {
+      max-width: 660px;
+      font-size: clamp(0.92rem, 1vw, 1.02rem);
+      line-height: 1.52;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-wrap: pretty;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    /* Контейнер горизонтального видео 16:9 */
+    .video-card {
+      position: relative;
+      width: 100%;
+      max-width: min(100%, 760px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: #181A17;
+      box-shadow: var(--shadow-photo);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-frame__mount,
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(247, 248, 243, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--bg-nav-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(24, 26, 23, 0.18);
+      pointer-events: none;
+    }
+
+    .video-sound-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(24, 26, 23, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #F7F8F3;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(24, 26, 23, 0.26);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition:
+        opacity var(--transition-base),
+        visibility var(--transition-base),
+        transform var(--transition-base),
+        background-color var(--transition-fast);
+    }
+
+    .video-card.has-started .video-sound-btn {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .video-sound-btn:hover {
+      background-color: var(--bg-nav-dark);
+    }
+
+    .video-sound-btn.is-muted {
+      background-color: rgba(247, 248, 243, 0.94);
+      color: var(--text-primary);
+    }
+
+    .video-sound-btn.is-muted:hover {
+      background-color: #FFFFFF;
+    }
+
+    /* Финальные кнопки под видео */
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 20px;
+      margin-top: 4px;
+    }
+
+    .btn-telegram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-nav-dark);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(61, 79, 37, 0.22);
+      transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .btn-telegram:hover {
+      background-color: var(--accent-olive);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(61, 79, 37, 0.28);
+    }
+
+    .btn-back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .btn-back-top:hover {
+      color: var(--bg-nav-dark);
+    }
+
+    /* -------------------------------------------------------------------------
+       7. Адаптивные брейкпоинты и предпочтения доступности
+       ------------------------------------------------------------------------- */
+    @media (min-width: 560px) {
+      .hero__facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 860px) {
+      .header__inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+
+      .brand {
+        justify-self: start;
+      }
+
+      .header-nav {
+        display: inline-flex;
+        justify-self: center;
+      }
+
+      .burger-btn {
+        display: none;
+      }
+
+      .hero__main-grid {
+        grid-template-columns: minmax(0, 525px) minmax(0, 560px);
+        justify-content: center;
+        column-gap: clamp(28px, 4vw, 56px);
+        row-gap: 16px;
+        align-items: start;
+      }
+
+      .hero__badge {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .hero__content {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .hero__media {
+        grid-column: 2;
+        grid-row: 2;
+        margin-inline: 0;
+        justify-self: start;
+      }
+
+      .hero__photo {
+        width: auto;
+        max-height: min(calc(100svh - var(--header-height) - 108px), 520px);
+      }
+
+      .route-card {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        min-height: 380px;
+      }
+
+      .route-card__media {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 380px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <!-- =========================================================================
+       ШАПКА (HEADER) — прозрачная, с темной капсулой навигации
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#hero" aria-label="Thabo Tours — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C8.8 3 7 5.6 7 9.2C7 11.4 6.2 13.7 5.2 15.6C4.9 16.2 5.3 17 6 17H7.4C7.7 19.3 9.5 21 12 21C14.5 21 16.3 19.3 16.6 17H18C18.7 17 19.1 16.2 18.8 15.6C17.8 13.7 17 11.4 17 9.2C17 5.6 15.2 3 12 3Z" fill="currentColor"/>
+            <ellipse cx="12" cy="14.2" rx="3.1" ry="4.5" fill="#181A17"/>
+            <circle cx="10.4" cy="7.6" r="0.9" fill="#181A17"/>
+            <circle cx="13.6" cy="7.6" r="0.9" fill="#181A17"/>
+            <path d="M10.7 9.3L12 10.7L13.3 9.3H10.7Z" fill="#D2E87B"/>
+          </svg>
+        </span>
+        <span>Thabo Tours</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a class="header-nav__link is-active" href="#hero" aria-current="page">О Табо</a>
+        <a class="header-nav__link" href="#screen-2">Маршруты</a>
+        <a class="header-nav__link" href="#screen-3">Поехали в ЮАР</a>
+      </nav>
+
+      <button
+        type="button"
+        class="burger-btn"
+        id="burger-btn"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="burger-btn__line"></span>
+        <span class="burger-btn__line"></span>
+        <span class="burger-btn__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню (Drawer) -->
+  <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Мобильная навигация">
+    <div class="mobile-drawer__head">
+      <span class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C8.8 3 7 5.6 7 9.2C7 11.4 6.2 13.7 5.2 15.6C4.9 16.2 5.3 17 6 17H7.4C7.7 19.3 9.5 21 12 21C14.5 21 16.3 19.3 16.6 17H18C18.7 17 19.1 16.2 18.8 15.6C17.8 13.7 17 11.4 17 9.2C17 5.6 15.2 3 12 3Z" fill="currentColor"/>
+            <ellipse cx="12" cy="14.2" rx="3.1" ry="4.5" fill="#181A17"/>
+          </svg>
+        </span>
+        <span>Thabo Tours</span>
+      </span>
+
+      <button type="button" class="mobile-drawer__close" id="drawer-close-btn" aria-label="Закрыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav" aria-label="Разделы сайта">
+      <a class="mobile-drawer__link is-active" href="#hero" aria-current="page">О Табо</a>
+      <a class="mobile-drawer__link" href="#screen-2">Маршруты</a>
+      <a class="mobile-drawer__link" href="#screen-3">Поехали в ЮАР</a>
+    </nav>
+  </aside>
+
+  <main id="main-content">
+    <!-- =========================================================================
+         ЭКРАН 1: HERO-СЕКЦИЯ (#hero)
+         ========================================================================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__main-grid">
+          <div class="hero__badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+            <span>Авторские маршруты по ЮАР</span>
+          </div>
+
+          <div class="hero__content">
+            <h1 class="hero__title" id="hero-title">
+              Табо: тот самый <span class="hero__title-accent">гид во фраке</span>
+            </h1>
+
+            <p class="hero__description">
+              Я Табо - турлидер, для которого Южная Африка не работа, а родной дом. Собираю маршруты так, как не сделает ни один приезжий гид: без спешки, в обход заезженных локаций, с выходом на самые сильные точки побережья и на короткой ноге с Большой пятеркой.
+            </p>
+
+            <a class="btn-primary" href="#screen-2">
+              <span>Смотри, что покажу</span>
+              <svg class="btn-primary__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+
+            <!-- 3 карточки-факты во всю ширину левой колонки (mock data) -->
+            <div class="hero__facts" aria-label="Ключевые факты о турах">
+              <article class="fact-card">
+                <span class="fact-card__value">100%</span>
+                <span class="fact-card__label">местный гид</span>
+              </article>
+              <article class="fact-card">
+                <span class="fact-card__value">2 океана</span>
+                <span class="fact-card__label">дикие бухты</span>
+              </article>
+              <article class="fact-card">
+                <span class="fact-card__value">0%</span>
+                <span class="fact-card__label">шаблонных туров</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero__media" id="hero-media">
+            <img
+              id="hero-photo"
+              class="hero__photo"
+              src="https://i.yapx.ru/egHL7.jpg"
+              alt="Табо - южноафриканский пингвин, турлидер по ЮАР"
+              fetchpriority="high"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         ЭКРАН 2: ИНТЕРАКТИВНАЯ КАРУСЕЛЬ МАРШРУТОВ (#screen-2)
+         ========================================================================= -->
+    <section class="routes-section" id="screen-2" aria-labelledby="routes-title">
+      <div class="container">
+        <div class="routes-header">
+          <div class="routes-header__text">
+            <div class="hero__badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Точки маршрута</span>
+            </div>
+
+            <h2 class="routes-section__title" id="routes-title">
+              Что покажу в <span class="routes-section__title-accent">Южной Африке</span>
+            </h2>
+          </div>
+
+          <div class="routes-controls" aria-label="Управление каруселью маршрутов">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Предыдущая локация">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+              </svg>
+            </button>
+
+            <span class="routes-counter" id="carousel-counter" aria-live="polite">
+              <span class="routes-counter__current">01</span> / 04
+            </span>
+
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Следующая локация">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="routes-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Маршруты Табо по ЮАР">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Карточка 1: Пляж Боулдерс -->
+            <article class="route-card">
+              <div class="route-card__media">
+                <img
+                  class="route-card__img"
+                  src="https://i.yapx.ru/egI5w.jpg"
+                  alt="Пляж Боулдерс в Кейптауне — колония африканских пингвинов среди гранитных валунов"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                >
+              </div>
+              <div class="route-card__body">
+                <span class="route-card__badge">01 • Кейптаун, побережье</span>
+                <h3 class="route-card__title">Пляж Боулдерс: мой родной район</h3>
+                <p class="route-card__desc">
+                  Приведу сюда на рассвете, пока туристические автобусы еще стоят в пробках, и покажу закрытую бухту среди гранитных валунов, где мои друзья позируют на расстоянии вытянутой руки без толпы и ограждений.
+                </p>
+              </div>
+            </article>
+
+            <!-- Карточка 2: Мыс Доброй Надежды -->
+            <article class="route-card">
+              <div class="route-card__media">
+                <img
+                  class="route-card__img"
+                  src="https://i.yapx.ru/egI5y.jpg"
+                  alt="Мыс Доброй Надежды на Капском полуострове в лучах заката"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                >
+              </div>
+              <div class="route-card__body">
+                <span class="route-card__badge">02 • Капский полуостров</span>
+                <h3 class="route-card__title">Мыс Доброй Надежды: край света без очередей</h3>
+                <p class="route-card__desc">
+                  Все едут стоять в очереди к стандартной табличке, а я приведу на дикий обрыв над слиянием двух океанов. Выберем точный час перед закатом, когда ветер стихает, а скалы и вода горят золотом.
+                </p>
+              </div>
+            </article>
+
+            <!-- Карточка 3: Столовая гора -->
+            <article class="route-card">
+              <div class="route-card__media">
+                <img
+                  class="route-card__img"
+                  src="https://i.yapx.ru/egI5v.jpg"
+                  alt="Панорама Кейптауна и океана с вершины Столовой горы"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                >
+              </div>
+              <div class="route-card__body">
+                <span class="route-card__badge">03 • Выше облаков</span>
+                <h3 class="route-card__title">Столовая гора: крыша Кейптауна</h3>
+                <p class="route-card__desc">
+                  Пингвины не летают, но я знаю, как оказаться на вершине раньше всех и поймать момент, пока гору не накрыла знаменитая облачная скатерть. Отсюда весь город, океан и остров Роббен видны как на ладони.
+                </p>
+              </div>
+            </article>
+
+            <!-- Карточка 4: Национальный парк Крюгера -->
+            <article class="route-card">
+              <div class="route-card__media">
+                <img
+                  class="route-card__img"
+                  src="https://i.yapx.ru/egI5u.jpg"
+                  alt="Сафари в национальном парке Крюгера на закате"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                >
+              </div>
+              <div class="route-card__body">
+                <span class="route-card__badge">04 • Саванна и сафари</span>
+                <h3 class="route-card__title">Парк Крюгера: в гости к Большой пятерке</h3>
+                <p class="route-card__desc">
+                  Знаю все водопои и утренние тропы саванны, поэтому мы не гоняемся за животными наугад, а встречаем львов, слонов и носорогов в их естественном ритме. Днем они держат марку суровых хищников, а вот что творят после заката - покажу дальше.
+                </p>
+                <a class="route-card__cta" href="#screen-3">
+                  <span>А после заката</span>
+                  <svg class="route-card__cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="carousel-footer" role="tablist" aria-label="Выбор слайда маршрута">
+          <button type="button" class="carousel-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Слайд 1: Пляж Боулдерс"></button>
+          <button type="button" class="carousel-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Слайд 2: Мыс Доброй Надежды"></button>
+          <button type="button" class="carousel-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Слайд 3: Столовая гора"></button>
+          <button type="button" class="carousel-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Слайд 4: Парк Крюгера"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         ЭКРАН 3: ПОЕХАЛИ В ЮАР (#screen-3)
+         ========================================================================= -->
+    <section class="final-section" id="screen-3" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final-stack">
+          <div class="final-header">
+            <h2 class="final-section__title" id="final-title">
+              «Табо» в переводе с сесото - <span class="final-section__title-accent">радость</span>
+            </h2>
+
+            <p class="final-section__desc">
+              И это мой главный принцип в каждом туре! Никакой суеты, только настоящая Африка и отличная компания - и даже Большая пятерка не может устоять!
+            </p>
+          </div>
+
+          <!-- Горизонтальное видео 16:9 (Kinescope IFrame Player API) -->
+          <div class="video-card" id="final-video-card">
+            <div class="video-frame" id="final-video-frame">
+              <div class="video-frame__mount" id="kinescope-player"></div>
+            </div>
+
+            <div class="video-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>главный секрет гида</span>
+            </div>
+
+            <button
+              type="button"
+              class="video-sound-btn"
+              id="video-sound-btn"
+              aria-pressed="false"
+              aria-label="Выключить звук"
+            >
+              <svg id="video-sound-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+              <span id="video-sound-label">Выключить звук</span>
+            </button>
+          </div>
+
+          <!-- Финальные кнопки под видео -->
+          <div class="final-actions">
+            <a
+              class="btn-telegram"
+              href="https://t.me/julsquirrel"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+              <span>Жду тебя в ЮАР</span>
+            </a>
+
+            <a class="btn-back-top" href="#hero">
+              <span>Вернуться в начало</span>
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       SCRIPT.JS — Модульная логика (Vanilla ES6+)
+       ========================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const APP_CONFIG = {
+        screensReady: { hero: true, routes: true, contact: true },
+        headerScrollThreshold: 24,
+        contactApi: {
+          endpoint: null,
+          method: 'POST',
+          timeoutMs: 8000
+        }
+      };
+
+      // mock data
+      const HERO_MOCK_DATA = {
+        facts: [
+          { value: '100%', label: 'местный гид' },
+          { value: '2 океана', label: 'дикие бухты' },
+          { value: '0%', label: 'шаблонных туров' }
+        ]
+      };
+
+      function setActiveNavByHash(hash) {
+        const links = document.querySelectorAll('.header-nav__link, .mobile-drawer__link');
+        links.forEach((link) => {
+          const isMatch = link.getAttribute('href') === hash;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      /**
+       * 1. Обработка загрузки и fallback-ошибок фотографий (Экран 1 и Экран 2)
+       */
+      function initHeroMedia() {
+        const bindImageState = (img, wrapper, label) => {
+          if (!img || !wrapper) return;
+
+          const markLoaded = () => {
+            wrapper.classList.remove('is-error');
+            wrapper.classList.add('is-loaded');
+          };
+
+          const markError = () => {
+            wrapper.classList.remove('is-loaded');
+            wrapper.classList.add('is-error');
+            console.warn(`[Thabo Tours] Не удалось загрузить изображение (${label}):`, img.src);
+          };
+
+          img.addEventListener('load', markLoaded, { once: true });
+          img.addEventListener('error', markError, { once: true });
+
+          if (img.complete) {
+            if (img.naturalWidth > 0) {
+              markLoaded();
+            } else {
+              markError();
+            }
+          }
+        };
+
+        bindImageState(
+          document.getElementById('hero-photo'),
+          document.getElementById('hero-media'),
+          'Hero'
+        );
+
+        document.querySelectorAll('.route-card__media').forEach((wrapper, idx) => {
+          const img = wrapper.querySelector('.route-card__img');
+          bindImageState(img, wrapper, `Маршрут ${idx + 1}`);
+        });
+      }
+
+      /**
+       * 2. Прозрачная шапка с blur-эффектом при скролле
+       */
+      function initHeaderScroll() {
+        const header = document.getElementById('site-header');
+        if (!header) return;
+
+        const updateHeader = () => {
+          header.classList.toggle('is-scrolled', window.scrollY > APP_CONFIG.headerScrollThreshold);
+        };
+
+        updateHeader();
+        window.addEventListener('scroll', updateHeader, { passive: true });
+      }
+
+      /**
+       * 3. Мобильное бургер-меню с блокировкой скролла и закрытием по Esc
+       */
+      function initMobileMenu() {
+        const burgerBtn = document.getElementById('burger-btn');
+        const closeBtn = document.getElementById('drawer-close-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        const backdrop = document.getElementById('mobile-backdrop');
+
+        if (!burgerBtn || !drawer || !backdrop) return;
+
+        const openMenu = () => {
+          backdrop.hidden = false;
+          requestAnimationFrame(() => {
+            backdrop.classList.add('is-open');
+            drawer.classList.add('is-open');
+          });
+          document.body.classList.add('no-scroll');
+          burgerBtn.setAttribute('aria-expanded', 'true');
+          drawer.setAttribute('aria-hidden', 'false');
+        };
+
+        const closeMenu = () => {
+          backdrop.classList.remove('is-open');
+          drawer.classList.remove('is-open');
+          document.body.classList.remove('no-scroll');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+          drawer.setAttribute('aria-hidden', 'true');
+          setTimeout(() => {
+            if (!drawer.classList.contains('is-open')) {
+              backdrop.hidden = true;
+            }
+          }, 280);
+        };
+
+        burgerBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        backdrop.addEventListener('click', closeMenu);
+
+        drawer.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+            closeMenu();
+            burgerBtn.focus();
+          }
+        });
+      }
+
+      /**
+       * 4. Плавный скролл по якорным ссылкам с учетом высоты шапки
+       */
+      function initSmoothAnchors() {
+        const header = document.getElementById('site-header');
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (event) => {
+            const targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+
+            const targetEl = document.querySelector(targetId);
+            if (!targetEl) return;
+
+            event.preventDefault();
+            const headerOffset = header ? header.offsetHeight : 76;
+            const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+            window.scrollTo({
+              top: Math.max(0, targetTop),
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+
+            if (targetId === '#hero' || targetId === '#screen-2' || targetId === '#screen-3') {
+              setActiveNavByHash(targetId);
+            }
+          });
+        });
+      }
+
+      /**
+       * 5. Интерактивная карусель из 4 карточек на Экране 2
+       */
+      function initRoutesCarousel() {
+        const viewport = document.getElementById('routes-carousel');
+        const track = document.getElementById('carousel-track');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const counterEl = document.getElementById('carousel-counter');
+        const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+
+        if (!viewport || !track) return;
+
+        const slides = Array.from(track.children);
+        const total = slides.length;
+        if (!total) return;
+
+        let currentIndex = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const updateCarousel = (index) => {
+          currentIndex = (index + total) % total;
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+          if (counterEl) {
+            const num = String(currentIndex + 1).padStart(2, '0');
+            const totalStr = String(total).padStart(2, '0');
+            counterEl.innerHTML = `<span class="routes-counter__current">${num}</span> / ${totalStr}`;
+          }
+
+          dots.forEach((dot, idx) => {
+            const active = idx === currentIndex;
+            dot.classList.toggle('is-active', active);
+            dot.setAttribute('aria-selected', String(active));
+          });
+        };
+
+        if (prevBtn) prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+
+        dots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.dataset.slide);
+            if (!Number.isNaN(idx)) updateCarousel(idx);
+          });
+        });
+
+        viewport.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            updateCarousel(currentIndex - 1);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            updateCarousel(currentIndex + 1);
+          }
+        });
+
+        viewport.addEventListener('touchstart', (event) => {
+          touchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (event) => {
+          touchEndX = event.changedTouches[0].clientX;
+          const delta = touchStartX - touchEndX;
+          if (Math.abs(delta) > 45) {
+            updateCarousel(delta > 0 ? currentIndex + 1 : currentIndex - 1);
+          }
+        }, { passive: true });
+
+        updateCarousel(0);
+      }
+
+      /**
+       * 6. Автоматическая подсветка активного раздела в шапке при скролле
+       */
+      function initScrollSpy() {
+        const sections = [
+          document.getElementById('hero'),
+          document.getElementById('screen-2'),
+          document.getElementById('screen-3')
+        ].filter(Boolean);
+
+        if (!sections.length) return;
+
+        let ticking = false;
+
+        const onScroll = () => {
+          if (ticking) return;
+          ticking = true;
+
+          requestAnimationFrame(() => {
+            const header = document.getElementById('site-header');
+            const offset = (header ? header.offsetHeight : 76) + 120;
+            let activeId = sections[0].id;
+
+            const isNearBottom =
+              window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+
+            if (isNearBottom) {
+              activeId = sections[sections.length - 1].id;
+            } else {
+              for (const section of sections) {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= offset) {
+                  activeId = section.id;
+                }
+              }
+            }
+
+            setActiveNavByHash(`#${activeId}`);
+            ticking = false;
+          });
+        };
+
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      /**
+       * 7. Интерактивный запуск и управление звуком видео на Экране 3 (Kinescope IFrame API)
+       */
+      function initFinalVideo() {
+        const videoCard = document.getElementById('final-video-card');
+        const videoFrame = document.getElementById('final-video-frame');
+        const soundBtn = document.getElementById('video-sound-btn');
+        const soundLabel = document.getElementById('video-sound-label');
+        const soundIcon = document.getElementById('video-sound-icon');
+
+        if (!videoCard || !videoFrame || !soundBtn) return;
+
+        const VIDEO_ID = 'rdUg438wDbquJKUpyc4hXG';
+        const VIDEO_URL = `https://kinescope.io/${VIDEO_ID}`;
+        const VIDEO_EMBED_URL = `https://kinescope.io/embed/${VIDEO_ID}`;
+
+        let player = null;
+        let isMuted = false;
+
+        const renderSoundState = () => {
+          soundBtn.classList.toggle('is-muted', isMuted);
+          soundBtn.setAttribute('aria-pressed', String(isMuted));
+          const nextText = isMuted ? 'Включить звук' : 'Выключить звук';
+          soundBtn.setAttribute('aria-label', nextText);
+          if (soundLabel) soundLabel.textContent = nextText;
+
+          if (soundIcon) {
+            soundIcon.innerHTML = isMuted
+              ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+              : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+          }
+        };
+
+        /**
+         * Резервный стандартный iframe, если скрипт Kinescope API заблокирован сетью
+         */
+        const mountFallbackIframe = () => {
+          soundBtn.hidden = true;
+          videoFrame.innerHTML = `<iframe src="${VIDEO_EMBED_URL}" title="Табо и Большая пятерка после заката" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position:absolute;width:100%;height:100%;top:0;left:0;border:0;"></iframe>`;
+        };
+
+        const initKinescopePlayer = (playerFactory) => {
+          if (!document.getElementById('kinescope-player')) return;
+
+          playerFactory
+            .create('kinescope-player', {
+              url: VIDEO_URL,
+              size: { width: '100%', height: '100%' },
+              behavior: {
+                autoPlay: false,
+                muted: false,
+                loop: false,
+                playsInline: true
+              },
+              ui: {
+                language: 'ru',
+                controls: true,
+                mainPlayButton: true,
+                controlBar: true,
+                volumeButton: true,
+                playSoundButton: true,
+                title: false,
+                playbackRateButton: false,
+                settingsButton: false,
+                pipButton: false,
+                airplayButton: false,
+                chromecastButton: false,
+                subtitlesButton: false
+              },
+              theme: {
+                colors: {
+                  primary: '#3D4F25',
+                  primaryDark: '#2E3C1B',
+                  primaryLight: '#5F7A38',
+                  accent: '#3D4F25'
+                }
+              }
+            })
+            .then((instance) => {
+              player = instance;
+              const Events = instance.Events || {};
+
+              if (Events.Play) {
+                instance.on(Events.Play, () => {
+                  videoCard.classList.add('has-started');
+                  if (typeof instance.isMuted === 'function') {
+                    instance.isMuted().then((muted) => {
+                      isMuted = Boolean(muted);
+                      renderSoundState();
+                    }).catch(() => {});
+                  }
+                });
+              }
+
+              if (Events.VolumeChange) {
+                instance.on(Events.VolumeChange, (e) => {
+                  if (e && e.data && typeof e.data.muted === 'boolean') {
+                    isMuted = e.data.muted;
+                    renderSoundState();
+                  }
+                });
+              }
+            })
+            .catch((err) => {
+              console.warn('[Thabo Tours] Переключаемся на стандартный плеер Kinescope:', err);
+              mountFallbackIframe();
+            });
+        };
+
+        window.onKinescopeIframeAPIReady = initKinescopePlayer;
+
+        if (window.Kinescope && window.Kinescope.IframePlayer) {
+          initKinescopePlayer(window.Kinescope.IframePlayer);
+        } else {
+          const apiScript = document.createElement('script');
+          apiScript.src = 'https://player.kinescope.io/latest/iframe.player.js';
+          apiScript.async = true;
+          apiScript.onerror = mountFallbackIframe;
+          document.head.appendChild(apiScript);
+        }
+
+        soundBtn.addEventListener('click', async () => {
+          if (!player) return;
+
+          try {
+            if (isMuted) {
+              if (typeof player.setVolume === 'function') {
+                await player.setVolume(1);
+              }
+              await player.unmute();
+              isMuted = false;
+            } else {
+              await player.mute();
+              isMuted = true;
+            }
+            renderSoundState();
+          } catch (err) {
+            console.warn('[Thabo Tours] Не удалось переключить звук:', err);
+          }
+        });
+
+        renderSoundState();
+      }
+
+      /**
+       * Точка входа приложения
+       */
+      function bootstrap() {
+        try {
+          initHeroMedia();
+          initHeaderScroll();
+          initMobileMenu();
+          initSmoothAnchors();
+          initRoutesCarousel();
+          initScrollSpy();
+          initFinalVideo();
+          window.__THABO_APP__ = { config: APP_CONFIG, data: HERO_MOCK_DATA };
+        } catch (error) {
+          console.error('[Thabo Tours] Ошибка инициализации:', error);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
